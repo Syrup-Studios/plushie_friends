@@ -111,8 +111,10 @@ val compatibleVersions = stonecutter.properties.rawOrNull("mod.mc_releases")
     ?.asList().orEmpty().map { it.toString() }
 
 publishMods {
-    val modrinthToken = System.getenv("MODRINTH_TOKEN")
-    val curseForgeToken = System.getenv("CURSEFORGE_TOKEN")
+    val modrinthToken = providers.gradleProperty("MODRINTH_TOKEN")
+        .orElse(providers.environmentVariable("MODRINTH_TOKEN")).orNull
+    val curseForgeToken = providers.gradleProperty("CURSEFORGE_TOKEN")
+        .orElse(providers.environmentVariable("CURSEFORGE_TOKEN")).orNull
 
     file = tasks.named<Jar>("jar").get().archiveFile
     dryRun = modrinthToken == null || curseForgeToken == null

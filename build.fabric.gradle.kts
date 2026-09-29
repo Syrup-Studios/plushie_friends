@@ -122,8 +122,10 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 publishMods {
-    val modrinthToken = System.getenv("MODRINTH_TOKEN")
-    val curseForgeToken = System.getenv("CURSEFORGE_TOKEN")
+    val modrinthToken = providers.gradleProperty("MODRINTH_TOKEN")
+        .orElse(providers.environmentVariable("MODRINTH_TOKEN")).orNull
+    val curseForgeToken = providers.gradleProperty("CURSEFORGE_TOKEN")
+        .orElse(providers.environmentVariable("CURSEFORGE_TOKEN")).orNull
 
     file = loomx.modJar.flatMap { it.archiveFile }
     dryRun = modrinthToken == null || curseForgeToken == null
