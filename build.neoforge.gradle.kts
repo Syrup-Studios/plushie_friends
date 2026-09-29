@@ -89,9 +89,9 @@ tasks {
         filesMatching("*.mixins.json") { expand("java" to mixinJava) }
         exclude("fabric.mod.json", "META-INF/mods.toml")
         if (stonecutter.eval(stonecutter.current.version, ">=1.21")) {
-            exclude("data/*/loot_table/**")
-        } else {
             exclude("data/*/loot_tables/**")
+        } else {
+            exclude("data/*/loot_table/**")
         }
         if (minecraftVersion.startsWith("1.")) {
             exclude("assets/*/items/**")
