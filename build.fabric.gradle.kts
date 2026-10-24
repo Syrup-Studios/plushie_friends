@@ -100,6 +100,13 @@ tasks {
         } else {
             exclude("data/*/loot_table/**")
         }
+        if (stonecutter.eval(stonecutter.current.version, ">=26.3")) {
+            exclude("data/plushie_friends/loot_table/blocks/plushie.json")
+            from(layout.buildDirectory.dir("generated/stonecutter/main/resources-26.3")) {
+                eachFile { path = path.removePrefix("overrides/") }
+                includeEmptyDirs = false
+            }
+        }
         if (stonecutter.eval(stonecutter.current.version, "<26.2")) {
             exclude("assets/*/items/**")
         }

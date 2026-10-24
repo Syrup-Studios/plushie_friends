@@ -8,7 +8,7 @@ This guide explains how to create a data pack that adds predefined Plushie Frien
 
     Do not use the old `plushie-friends` namespace. A hyphen and an underscore are not interchangeable in a Minecraft resource location.
 
-The data-pack format and loot-table layout are different in Minecraft 1.20.1 and 1.21.1. Use the section for your Minecraft version.
+Data pack formats and loot table fields change between Minecraft versions. Use the section for your version.
 
 ## Before you start
 
@@ -20,7 +20,7 @@ A data pack is a folder that contains a `pack.mcmeta` file and a `data` folder. 
 
 You can change `example` to your own namespace. Use lowercase letters, numbers, underscores, periods, or hyphens. Keep the same namespace in the folder path and in each resource ID.
 
-For both Minecraft versions, a plushie definition goes in:
+For each supported version, a plushie definition goes in:
 
 ```text
 data/<namespace>/plushies/<plushie_id>.json
@@ -287,6 +287,50 @@ In Minecraft 1.21.1, a nested loot-table entry uses `value`:
 ```
 
 This file replaces the full vanilla abandoned mineshaft chest loot table. If you want to keep the vanilla loot, copy its other pools into this file and add the plushie pool.
+
+## Minecraft 26.2 and 26.3
+
+Minecraft 26.2 uses data pack format `107.1`. Minecraft 26.3 uses format `121.0`. These versions use `min_format` and `max_format` in `pack.mcmeta`:
+
+```json
+{
+  "pack": {
+    "min_format": [107, 1],
+    "max_format": [107, 1],
+    "description": "Custom Plushie Friends plushies"
+  }
+}
+```
+
+For Minecraft 26.3, use `[121, 0]` for both format values. Use the matching Minecraft version when you create the pack.
+
+Both versions use the singular `loot_table` folder and keep plushie definitions at `data/<namespace>/plushies/<plushie_id>.json`. The definition fields are unchanged:
+
+```json
+{
+  "owner_name": "PLAYERNAME",
+  "lore": ["First lore line", "Second lore line"]
+}
+```
+
+For Minecraft 26.2, use the item entry from the Minecraft 1.21.1 section above. The mod's 26.2 loot table uses the same `functions` and `function` fields.
+
+Minecraft 26.3 changed loot-table JSON fields. Loot entries use `modifier` for item modifiers, and pool conditions use `condition`. A 26.3 data pack can use this item entry:
+
+```json
+{
+  "type": "minecraft:item",
+  "name": "plushie_friends:plushie",
+  "modifier": [
+    {
+      "type": "plushie_friends:set_plushie",
+      "id": "example:playername"
+    }
+  ]
+}
+```
+
+For 26.3, also use `type` in place of `condition` inside a loot predicate. Check the loot JSON format for the exact Minecraft release you target.
 
 ## Install and enable the data pack
 

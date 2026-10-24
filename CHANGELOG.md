@@ -1,8 +1,4 @@
-# Version 1.0.2
+# Version 1.0.3
 
-- Fixed plushies not dropping when broken on NeoForge.
-
-# Version 1.0.1
-
-- Syrup Library 0.4.0 is now a required dependency.
-- Player profile resolution and cross-version item-data handling now use the shared Syrup Library.
+- Fixed plushies losing their name and skin when broken in Survival on Minecraft 26.3.
+- Updated the data pack guide for Minecraft 26.2 and 26.3.
