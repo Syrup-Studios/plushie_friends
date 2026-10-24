@@ -11,17 +11,17 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 //? if >=1.21
-/*import net.minecraft.core.UUIDUtil;*/
+import net.minecraft.core.UUIDUtil;
 import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
 //? if >=1.21 {
-/*import com.mojang.authlib.properties.Property;
+import com.mojang.authlib.properties.Property;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.world.item.component.ResolvableProfile;
 import java.util.UUID;
-*///?}
+//?}
 
 public final class PlushieNbtHelper {
     /** Transitional alias for the legacy item container. */
@@ -78,7 +78,7 @@ public final class PlushieNbtHelper {
         //?} else {
         if (blockEntityTag.contains(PLUSHIE_OWNER, TAG_COMPOUND)) {
             //? if >=1.21 {
-            /*CompoundTag ownerTag = blockEntityTag.getCompound(PLUSHIE_OWNER);
+            CompoundTag ownerTag = blockEntityTag.getCompound(PLUSHIE_OWNER);
             if (ownerTag.contains(PROFILE_NAME)
                     || ownerTag.contains("Id")
                     || ownerTag.contains("Properties")) {
@@ -89,15 +89,15 @@ public final class PlushieNbtHelper {
                     .result()
                     .map(ResolvableProfile::gameProfile)
                     .orElse(null);
-            *///?} else
-            return NbtUtils.readGameProfile(blockEntityTag.getCompound(PLUSHIE_OWNER));
+            //?} else
+            //return NbtUtils.readGameProfile(blockEntityTag.getCompound(PLUSHIE_OWNER));
         } else if (blockEntityTag.contains(PLUSHIE_OWNER, TAG_STRING)) {
             String name = blockEntityTag.getString(PLUSHIE_OWNER);
             if (!name.isEmpty()) {
                 //? if >=1.21 {
-                /*return UUIDUtil.createOfflineProfile(name);
-                *///?} else
-                return new GameProfile(null, name);
+                return UUIDUtil.createOfflineProfile(name);
+                //?} else
+                //return new GameProfile(null, name);
             }
         }
         //?}
@@ -129,7 +129,7 @@ public final class PlushieNbtHelper {
         }
     }
     *///?} else if >=1.21 {
-    /*@Nullable
+    @Nullable
     private static GameProfile readLegacyGameProfile(CompoundTag profileTag) {
         try {
             String name = profileTag.contains(PROFILE_NAME, TAG_STRING) ? profileTag.getString(PROFILE_NAME) : null;
@@ -155,7 +155,7 @@ public final class PlushieNbtHelper {
             return null;
         }
     }
-    *///?}
+    //?}
 
     public static String getOwnerNameFromBlockEntityTag(CompoundTag blockEntityTag) {
         if (blockEntityTag == null || !blockEntityTag.contains(PLUSHIE_OWNER)) return "";
@@ -298,15 +298,15 @@ public final class PlushieNbtHelper {
                 .result()
                 .ifPresent(tag -> blockEntityTag.put(PLUSHIE_OWNER, tag));
         *///?} else if >=1.21 {
-        /*ResolvableProfile.CODEC
+        ResolvableProfile.CODEC
                 .encodeStart(NbtOps.INSTANCE, new ResolvableProfile(profile))
                 .result()
                 .ifPresent(tag -> blockEntityTag.put(PLUSHIE_OWNER, tag));
-        *///?} else {
-        CompoundTag profileTag = new CompoundTag();
+        //?} else {
+        /*CompoundTag profileTag = new CompoundTag();
         NbtUtils.writeGameProfile(profileTag, profile);
         blockEntityTag.put(PLUSHIE_OWNER, profileTag);
-        //?}
+        *///?}
     }
 
     public static void writeOwnerStringToBlockEntityTag(CompoundTag blockEntityTag, String ownerName) {

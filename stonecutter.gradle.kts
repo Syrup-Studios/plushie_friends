@@ -4,7 +4,7 @@ plugins {
     id("net.neoforged.moddev") version "2.0.147" apply false
 }
 
-stonecutter active "1.20.1-fabric" /* [SC] DO NOT EDIT */
+stonecutter active "1.21.1-fabric" /* [SC] DO NOT EDIT */
 
 stonecutter {
     parameters {

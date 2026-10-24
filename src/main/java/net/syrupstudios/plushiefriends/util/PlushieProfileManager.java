@@ -37,9 +37,9 @@ public final class PlushieProfileManager {
 
     public static String propertyValue(Property property) {
         //? if >=1.21 {
-        /*return property.value();
-        *///?} else
-        return property.getValue();
+        return property.value();
+        //?} else
+        //return property.getValue();
     }
 
     public static void clearCache() {

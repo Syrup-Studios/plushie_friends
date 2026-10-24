@@ -41,10 +41,10 @@ public final class PlushieFriends {
             /*PLUSHIE_BLOCK = new DynamicPlushieBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WOOL.white())
                     .noOcclusion().setId(net.minecraft.resources.ResourceKey.create(Registries.BLOCK, id("plushie"))));
             *///?} else if >=1.21 {
-            /*PLUSHIE_BLOCK = new DynamicPlushieBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL).noOcclusion());
-            *///?} else {
-            PLUSHIE_BLOCK = new DynamicPlushieBlock(BlockBehaviour.Properties.copy(Blocks.WHITE_WOOL).noOcclusion());
-            //?}
+            PLUSHIE_BLOCK = new DynamicPlushieBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL).noOcclusion());
+            //?} else {
+            /*PLUSHIE_BLOCK = new DynamicPlushieBlock(BlockBehaviour.Properties.copy(Blocks.WHITE_WOOL).noOcclusion());
+            *///?}
         }
         return PLUSHIE_BLOCK;
     }
@@ -82,10 +82,10 @@ public final class PlushieFriends {
             //? if >=26 {
             /*SET_PLUSHIE_FUNCTION = SetPlushieFunction.CODEC;
             *///?} else if >=1.21 {
-            /*SET_PLUSHIE_FUNCTION = new LootItemFunctionType(SetPlushieFunction.CODEC);
-            *///?} else {
-            SET_PLUSHIE_FUNCTION = new LootItemFunctionType(new SetPlushieFunction.Serializer());
-            //?}
+            SET_PLUSHIE_FUNCTION = new LootItemFunctionType(SetPlushieFunction.CODEC);
+            //?} else {
+            /*SET_PLUSHIE_FUNCTION = new LootItemFunctionType(new SetPlushieFunction.Serializer());
+            *///?}
         }
         return SET_PLUSHIE_FUNCTION;
     }
@@ -98,14 +98,14 @@ public final class PlushieFriends {
     }
 
     //? if >=1.21 {
-    /*public static ResourceLocation id(String path) {
+    public static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
-    *///?} else {
-    public static ResourceLocation id(String path) {
+    //?} else {
+    /*public static ResourceLocation id(String path) {
         return new ResourceLocation(MOD_ID, path);
     }
-    //?}
+    *///?}
 
     public static void initialized(String loader) {
         LOGGER.info("Plushie Friends initialized on {}.", loader);

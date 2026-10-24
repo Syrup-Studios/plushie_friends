@@ -29,10 +29,10 @@ public final class PlushieProfileCache {
             net.minecraft.world.entity.player.PlayerSkin skin = info.playerSkin();
             return new Skin(skin.body().texturePath(), skin.model() == PlayerModelType.SLIM);
             *///?} else if >=1.21 {
-            /*net.minecraft.client.resources.PlayerSkin playerSkin = Minecraft.getInstance().getSkinManager().getInsecureSkin(profile);
+            net.minecraft.client.resources.PlayerSkin playerSkin = Minecraft.getInstance().getSkinManager().getInsecureSkin(profile);
             return new Skin(playerSkin.texture(), playerSkin.model() == net.minecraft.client.resources.PlayerSkin.Model.SLIM);
-            *///?} else {
-            String key = getTextureKey(profile);
+            //?} else {
+            /*String key = getTextureKey(profile);
             Skin cached = SKIN_CACHE.get(key);
             if (cached == null) {
                 ResourceLocation texture = Minecraft.getInstance().getSkinManager().getInsecureSkinLocation(profile);
@@ -40,7 +40,7 @@ public final class PlushieProfileCache {
                 SKIN_CACHE.put(key, cached);
             }
             return cached;
-            //?}
+            *///?}
         }
 
         //? if >=26.2 {
@@ -48,13 +48,13 @@ public final class PlushieProfileCache {
                 ? DefaultPlayerSkin.get(profile) : DefaultPlayerSkin.getDefaultSkin();
         return new Skin(skin.body().texturePath(), skin.model() == PlayerModelType.SLIM);
         *///?} else if >=1.21 {
-        /*if (profile != null) {
+        if (profile != null) {
             net.minecraft.client.resources.PlayerSkin skin = DefaultPlayerSkin.get(profile);
             return new Skin(skin.texture(), skin.model() == net.minecraft.client.resources.PlayerSkin.Model.SLIM);
         }
         return new Skin(DefaultPlayerSkin.getDefaultTexture(), false);
-        *///?} else
-        return new Skin(DefaultPlayerSkin.getDefaultSkin(), false);
+        //?} else
+        //return new Skin(DefaultPlayerSkin.getDefaultSkin(), false);
     }
 
     //? if <26.2 {

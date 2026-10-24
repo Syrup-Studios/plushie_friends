@@ -24,10 +24,10 @@ import java.util.List;
 import java.util.function.Consumer;
 
 //? if >=1.21 {
-/*import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.level.block.entity.SkullBlockEntity;
-*///?}
+//?}
 
 //? if neoforge && <26.2 {
 /*import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
@@ -49,7 +49,7 @@ public final class PlushieBlockItem extends BlockItem {
     }
 
     //? if >=1.21 && <26.2 {
-    /*@Override
+    @Override
     public void verifyComponentsAfterLoad(ItemStack stack) {
         super.verifyComponentsAfterLoad(stack);
         ResolvableProfile profile = stack.get(DataComponents.PROFILE);
@@ -61,7 +61,7 @@ public final class PlushieBlockItem extends BlockItem {
         }
     }
 
-    *///?}
+    //?}
 
     //? if neoforge && <26.2 {
     /*@Override
@@ -150,18 +150,18 @@ public final class PlushieBlockItem extends BlockItem {
         }
     }
     *///?} else if >=1.21 {
-    /*@Override
+    @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
         appendPlushieTooltip(stack, tooltip);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
         appendPlushieTooltip(stack, tooltip);
     }
-    //?}
+    *///?}
 
     private static void appendPlushieTooltip(ItemStack stack, List<Component> tooltip) {
         CompoundTag tag = PlushieItemData.read(stack);

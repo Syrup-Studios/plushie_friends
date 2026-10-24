@@ -5,9 +5,9 @@ import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSerializationContext;
 //? if >=1.21 {
-/*import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-*///?}
+//?}
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -29,13 +29,13 @@ import java.util.List;
 
 public class SetPlushieFunction extends LootItemConditionalFunction {
     //? if >=1.21 {
-    /*public static final MapCodec<SetPlushieFunction> CODEC = RecordCodecBuilder.mapCodec(instance ->
+    public static final MapCodec<SetPlushieFunction> CODEC = RecordCodecBuilder.mapCodec(instance ->
             commonFields(instance)
                     .and(ResourceLocation.CODEC.fieldOf("id").forGetter(function -> function.plushieId))
                     .apply(instance, SetPlushieFunction::new)
     );
 
-    *///?}
+    //?}
     private final ResourceLocation plushieId;
 
     //? if >=26.3 {
@@ -44,16 +44,16 @@ public class SetPlushieFunction extends LootItemConditionalFunction {
         this.plushieId = plushieId;
     }
     *///?} else if >=1.21 {
-    /*protected SetPlushieFunction(List<LootItemCondition> predicates, ResourceLocation plushieId) {
+    protected SetPlushieFunction(List<LootItemCondition> predicates, ResourceLocation plushieId) {
         super(predicates);
         this.plushieId = plushieId;
     }
-    *///?} else {
-    protected SetPlushieFunction(LootItemCondition[] predicates, ResourceLocation plushieId) {
+    //?} else {
+    /*protected SetPlushieFunction(LootItemCondition[] predicates, ResourceLocation plushieId) {
         super(predicates);
         this.plushieId = plushieId;
     }
-    //?}
+    *///?}
 
     //? if >=26.2 {
     /*@Override
@@ -90,7 +90,7 @@ public class SetPlushieFunction extends LootItemConditionalFunction {
     }
 
     //? if <1.21 {
-    public static class Serializer extends LootItemConditionalFunction.Serializer<SetPlushieFunction> {
+    /*public static class Serializer extends LootItemConditionalFunction.Serializer<SetPlushieFunction> {
         @Override
         public SetPlushieFunction deserialize(JsonObject json, JsonDeserializationContext context, LootItemCondition[] conditions) {
             ResourceLocation id = new ResourceLocation(json.get("id").getAsString());
@@ -103,5 +103,5 @@ public class SetPlushieFunction extends LootItemConditionalFunction {
             json.addProperty("id", value.plushieId.toString());
         }
     }
-    //?}
+    *///?}
 }

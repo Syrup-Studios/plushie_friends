@@ -3,7 +3,7 @@ package net.syrupstudios.plushiefriends.block.entity;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 //? if >=1.21
-/*import net.minecraft.core.HolderLookup;*/
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -76,18 +76,18 @@ public class DynamicPlushieBlockEntity extends BlockEntity {
                 .ifPresent(lines -> lines.forEach(line -> this.lore.add(StringTag.valueOf(line))));
     }
     *///?} else if >=1.21 {
-    /*@Override
+    @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         loadPlushieData(tag);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public void load(CompoundTag tag) {
         super.load(tag);
         loadPlushieData(tag);
     }
-    //?}
+    *///?}
 
     //? if <26.2 {
     private void loadPlushieData(CompoundTag tag) {
@@ -115,18 +115,18 @@ public class DynamicPlushieBlockEntity extends BlockEntity {
                 PlushieNbtHelper.getLoreFromBlockEntityTag(tag));
     }
     *///?} else if >=1.21 {
-    /*@Override
+    @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         savePlushieData(tag);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         savePlushieData(tag);
     }
-    //?}
+    *///?}
 
     private void savePlushieData(CompoundTag tag) {
         if (this.owner != null) {
@@ -143,16 +143,16 @@ public class DynamicPlushieBlockEntity extends BlockEntity {
     }
 
     //? if >=1.21 {
-    /*@Override
+    @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public CompoundTag getUpdateTag() {
         return this.saveWithoutMetadata();
     }
-    //?}
+    *///?}
 
     //? if >=26.2 {
     /*public static void serverTick(Level level, BlockPos pos, BlockState state, DynamicPlushieBlockEntity blockEntity) {

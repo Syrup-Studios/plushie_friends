@@ -8,9 +8,9 @@ import net.syrupstudios.syruplibrary.item.ItemStackData;
 import java.util.function.Consumer;
 
 //? if >=1.21 {
-/*import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.ResolvableProfile;
-*///?}
+//?}
 
 /** Adapts Plushie Friends' legacy fields to the library's custom item data. */
 public final class PlushieItemData {
@@ -41,14 +41,14 @@ public final class PlushieItemData {
             PlushieNbtHelper.writeOwnerToBlockEntityTag(result, profile.partialProfile());
         }
         *///?} else if >=1.21 {
-        /*CompoundTag legacy = stack.getOrDefault(DataComponents.BLOCK_ENTITY_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
+        CompoundTag legacy = stack.getOrDefault(DataComponents.BLOCK_ENTITY_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
         copyMissingField(result, legacy, PlushieNbtHelper.PLUSHIE_OWNER);
         copyMissingField(result, legacy, PlushieNbtHelper.PLUSHIE_LORE);
         ResolvableProfile profile = stack.get(DataComponents.PROFILE);
         if (!result.contains(PlushieNbtHelper.PLUSHIE_OWNER) && profile != null) {
             PlushieNbtHelper.writeOwnerToBlockEntityTag(result, profile.gameProfile());
         }
-        *///?}
+        //?}
     }
 
     private static void copyMissingField(CompoundTag target, CompoundTag source, String field) {

@@ -1,7 +1,7 @@
 package net.syrupstudios.plushiefriends.block;
 
 //? if >=1.21 && <26.3
-/*import com.mojang.serialization.MapCodec;*/
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -35,14 +35,14 @@ import org.jetbrains.annotations.Nullable;
 
 public class DynamicPlushieBlock extends BaseEntityBlock {
     //? if >=1.21 && <26.3 {
-    /*public static final MapCodec<DynamicPlushieBlock> CODEC = simpleCodec(DynamicPlushieBlock::new);
+    public static final MapCodec<DynamicPlushieBlock> CODEC = simpleCodec(DynamicPlushieBlock::new);
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;
     }
 
-    *///?}
+    //?}
     private static final int ROTATION_COUNT = RotationSegment.getMaxSegmentIndex() + 1;
     public static final IntegerProperty ROTATION = BlockStateProperties.ROTATION_16;
     //? if >=26.2 {
