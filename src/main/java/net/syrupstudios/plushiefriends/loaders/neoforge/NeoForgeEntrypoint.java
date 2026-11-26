@@ -34,16 +34,11 @@ public final class NeoForgeEntrypoint {
                         PlushieFriends.id("plushie_be"),
                         PlushieFriends.createPlushieBlockEntity()
                 ));
-        event.register(BuiltInRegistries.LOOT_FUNCTION_TYPE.key(),
-                helper -> helper.register(
-                        PlushieFriends.id("set_plushie"),
-                        PlushieFriends.createSetPlushieFunction()
-                ));
     }
 
     //? if >=26.2 {
     /^private void addReloadListener(net.neoforged.neoforge.event.AddServerReloadListenersEvent event) {
-        event.addListener(PlushieFriends.id("plushies"), new PlushieDataManager());
+        event.addListener(PlushieFriends.id("loot"), new PlushieDataManager());
     }
     ^///?} else {
     private void addReloadListener(net.neoforged.neoforge.event.AddReloadListenerEvent event) {
@@ -55,10 +50,12 @@ public final class NeoForgeEntrypoint {
         //? if >=26.2 {
         /^SyrupProfiles.setProfileResolver(event.getServer());
         ^///?}
+        PlushieDataManager.setServerRunning(true);
         PlushieDataManager.preloadProfiles();
     }
 
     private void serverStopped(ServerStoppedEvent event) {
+        PlushieDataManager.setServerRunning(false);
         //? if >=26.2 {
         /^SyrupProfiles.setProfileResolver(null);
         ^///?}

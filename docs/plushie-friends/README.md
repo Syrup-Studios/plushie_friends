@@ -19,5 +19,3 @@ For Minecraft 1.21.1, 26.2, and 26.3, use:
 ```text
 /give @p plushie_friends:plushie[profile={name:"PLAYER_NAME"}]
 ```
-
-> Plushie Friends | [Modrinth](https://modrinth.com/mod/plushie-friend) | [Curseforge](https://www.curseforge.com/minecraft/mc-mods/plushie_friends) | [GitHub](https://github.com/Syrup-Studios/plushie_friends)

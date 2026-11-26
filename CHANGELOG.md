@@ -1,4 +1,4 @@
-# Version 1.0.3
+# Version 1.1.0
 
-- Fixed plushies losing their name and skin when broken in Survival on Minecraft 26.3.
-- Updated the data pack guide for Minecraft 26.2 and 26.3.
+- Reworked data pack loot injection to use `data/<namespace>/plushie_friends/loot/*.json` rules that roll on top of target loot tables without replacing normal loot.
+- Removed the legacy `plushie_friends:set_plushie` loot function and `data/<namespace>/plushies/*.json` format.

@@ -2,7 +2,7 @@ mod:
   id: "plushie_friends"
   name: "Plushie Friends"
   group: "net.syrupstudios"
-  version: "1.0.3"
+  version: "1.1.0"
   description: "A plushie mod that allows you to add anybody's skin as a plushie."
   authors: "SodaSyrup"
   license: "RSL-1.0"

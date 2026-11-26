@@ -28,24 +28,16 @@ public final class FabricEntrypoint implements ModInitializer, ClientModInitiali
                 PlushieFriends.id("plushie_be"),
                 PlushieFriends.PLUSHIE_BLOCK_ENTITY
         );
-        Registry.register(
-                BuiltInRegistries.LOOT_FUNCTION_TYPE,
-                PlushieFriends.id("set_plushie"),
-                PlushieFriends.SET_PLUSHIE_FUNCTION
-        );
 
         ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new PlushieDataManager());
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             //? if >=26.2 {
             /*SyrupProfiles.setProfileResolver(server);*///?}
+            PlushieDataManager.setServerRunning(true);
             PlushieDataManager.preloadProfiles();
         });
-        ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, manager, success) -> {
-            if (success) {
-                PlushieDataManager.preloadProfiles();
-            }
-        });
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+            PlushieDataManager.setServerRunning(false);
             //? if >=26.2 {
             /*SyrupProfiles.setProfileResolver(null);*///?}
             SyrupProfiles.clearCache();

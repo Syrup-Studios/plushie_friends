@@ -3,21 +3,15 @@ package net.syrupstudios.plushiefriends;
 import net.minecraft.resources.ResourceLocation;
 //? if >=26 {
 /*import net.minecraft.core.registries.Registries;
-import com.mojang.serialization.MapCodec;
-import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 *///?}
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-//? if <26 {
-import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
-//?}
 import net.syrupstudios.plushiefriends.block.DynamicPlushieBlock;
 import net.syrupstudios.plushiefriends.block.entity.DynamicPlushieBlockEntity;
 import net.syrupstudios.plushiefriends.item.PlushieBlockItem;
-import net.syrupstudios.plushiefriends.loot.SetPlushieFunction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.util.Set;
@@ -28,10 +22,6 @@ public final class PlushieFriends {
     public static DynamicPlushieBlock PLUSHIE_BLOCK;
     public static BlockItem PLUSHIE_ITEM;
     public static BlockEntityType<DynamicPlushieBlockEntity> PLUSHIE_BLOCK_ENTITY;
-    //? if >=26 {
-    /*public static MapCodec<? extends LootItemFunction> SET_PLUSHIE_FUNCTION;
-    *///?} else
-    public static LootItemFunctionType SET_PLUSHIE_FUNCTION;
 
     private PlushieFriends() { }
 
@@ -74,27 +64,10 @@ public final class PlushieFriends {
         return PLUSHIE_BLOCK_ENTITY;
     }
 
-    //? if >=26 {
-    /*public static MapCodec<? extends LootItemFunction> createSetPlushieFunction() {
-    *///?} else
-    public static LootItemFunctionType createSetPlushieFunction() {
-        if (SET_PLUSHIE_FUNCTION == null) {
-            //? if >=26 {
-            /*SET_PLUSHIE_FUNCTION = SetPlushieFunction.CODEC;
-            *///?} else if >=1.21 {
-            SET_PLUSHIE_FUNCTION = new LootItemFunctionType(SetPlushieFunction.CODEC);
-            //?} else {
-            /*SET_PLUSHIE_FUNCTION = new LootItemFunctionType(new SetPlushieFunction.Serializer());
-            *///?}
-        }
-        return SET_PLUSHIE_FUNCTION;
-    }
-
     public static void createContent() {
         createPlushieBlock();
         createPlushieItem();
         createPlushieBlockEntity();
-        createSetPlushieFunction();
     }
 
     //? if >=1.21 {

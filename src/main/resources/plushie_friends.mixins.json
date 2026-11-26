@@ -1,8 +1,10 @@
 {
 	"required": true,
 	"package": "net.syrupstudios.plushiefriends.mixin",
+	"plugin": "net.syrupstudios.plushiefriends.mixin.PlushieMixinPlugin",
 	"compatibilityLevel": "${java}",
 	"mixins": [
+		"LootTableMixin",
 		"MappedRegistryMixin"
 	],
 	"injectors": {
